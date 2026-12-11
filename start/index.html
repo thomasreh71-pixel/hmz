@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>HMZ Schnellzugriff</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=16">
+  <style>
+    body { background: var(--paper); }
+    .shortcut-page { width: min(42rem, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 3rem; }
+    .shortcut-logo { display: block; width: 5rem; height: auto; margin-bottom: 1.25rem; }
+    .shortcut-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+    .shortcut-tile { display: grid; gap: .2rem; height: 100%; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); color: var(--blue-dark); text-decoration: none; }
+    a.shortcut-tile:hover, a.shortcut-tile:focus-visible { border-color: var(--blue); background: var(--blue-soft); }
+    a.shortcut-tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .shortcut-detail { color: var(--muted); font-size: .9rem; }
+    .shortcut-pending { background: var(--blue-soft); color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="shortcut-page">
+    <img class="shortcut-logo" src="/assets/hmz-logo-neu.png" alt="HMZ">
+    <h1>Schnellzugriff</h1>
+    <ul class="shortcut-list">
+      <li><a class="shortcut-tile" href="/tv/"><strong>Pausenraum-TV</strong><span class="shortcut-detail">/tv</span></a></li>
+      <li><a class="shortcut-tile" href="/mobil/"><strong>Mitarbeiteransicht</strong><span class="shortcut-detail">/mobil</span></a></li>
+      <li><a class="shortcut-tile" href="/admin/"><strong>Verwaltung</strong><span class="shortcut-detail">/admin</span></a></li>
+      <li><div class="shortcut-tile shortcut-pending"><strong>Wohnmobil</strong><span class="shortcut-detail">Zugang noch nicht eingerichtet</span></div></li>
+      <li><div class="shortcut-tile shortcut-pending"><strong>Garage</strong><span class="shortcut-detail">Zugang noch nicht eingerichtet</span></div></li>
+    </ul>
+  </main>
+</body>
+</html>
