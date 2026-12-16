@@ -5,32 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>HMZ Schnellzugriff</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <title>Schnellzugriff</title>
   <style>
-    body { background: var(--paper); }
-    .shortcut-page { width: min(42rem, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 3rem; }
-    .shortcut-logo { display: block; width: 5rem; height: auto; margin-bottom: 1.25rem; }
-    .shortcut-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
-    .shortcut-tile { display: grid; gap: .2rem; height: 100%; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); color: var(--blue-dark); text-decoration: none; }
-    a.shortcut-tile:hover, a.shortcut-tile:focus-visible { border-color: var(--blue); background: var(--blue-soft); }
-    a.shortcut-tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-    .shortcut-detail { color: var(--muted); font-size: .9rem; }
+    :root{color-scheme:light dark;--bg:#f4f6fa;--card:#fff;--text:#192436;--muted:#586579;--line:#dce1e9;--focus:#315da4;--shadow:0 6px 22px #1924360b}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{width:min(36rem,calc(100% - 2rem));margin:0 auto;padding:clamp(1.25rem,5vw,3rem) 0 2.5rem}
+    h1{font-size:clamp(1.7rem,5vw,2.1rem);letter-spacing:-.04em;line-height:1.15;margin:0 0 1.4rem}
+    .main-grid,.link-list{display:grid;list-style:none;padding:0;margin:0;gap:.8rem}
+    .main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile,.link,.back{color:inherit;text-decoration:none}
+    .tile,.link{background:var(--card);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+    .tile{min-height:8.75rem;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.75rem;padding:clamp(.85rem,3vw,1.3rem)}
+    .icon{display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:.85rem;font-size:1.5rem;background:var(--icon-bg,#e5ebf7)}
+    .blue{--icon-bg:#e1ebff;--accent:#4476c3}.green{--icon-bg:#dcf4e7;--accent:#388768}.orange{--icon-bg:#fff0d4;--accent:#c88129}.violet{--icon-bg:#eae4ff;--accent:#7b62b9}
+    .tile strong{font-size:clamp(1rem,3vw,1.2rem);line-height:1.3;overflow-wrap:anywhere}
+    .link{min-height:4.7rem;display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem}
+    .link-copy{min-width:0;flex:1}
+    .link strong,.link small{display:block;overflow-wrap:anywhere}
+    .link strong{font-size:1rem;line-height:1.3}
+    .link small{color:var(--muted);font-size:.85rem;margin-top:.18rem}
+    .arrow{color:var(--muted);font-size:1.4rem;font-weight:400}
+    .tile:hover,.link:hover{border-color:var(--accent);transform:translateY(-2px)}
+    a:active{transform:none}
+    a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    .back{display:inline-flex;align-items:center;gap:.55rem;color:var(--muted);font-weight:600;min-height:44px;margin:0 0 .75rem;padding:.3rem 0}
+    .back span{font-size:1.4rem}
+    .page[hidden]{display:none}
+    .notice{font-size:.85rem;color:var(--muted);margin:1rem 0 0}
+    @media(prefers-color-scheme:dark){:root{--bg:#111820;--card:#1c2733;--text:#edf3fa;--muted:#a9b7c8;--line:#344251;--focus:#8fb7ff;--shadow:none}.blue{--icon-bg:#253c60}.green{--icon-bg:#234b3b}.orange{--icon-bg:#59401f}.violet{--icon-bg:#3e3359}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
-  <main class="shortcut-page">
-    <img class="shortcut-logo" src="/assets/hmz-logo-neu.png" alt="HMZ">
-    <h1>Schnellzugriff</h1>
-    <ul class="shortcut-list">
-      <li><a class="shortcut-tile" href="/tv/"><strong>Pausenraum-TV</strong><span class="shortcut-detail">/tv</span></a></li>
-      <li><a class="shortcut-tile" href="/mobil/"><strong>Mitarbeiteransicht</strong><span class="shortcut-detail">/mobil</span></a></li>
-      <li><a class="shortcut-tile" href="/admin/"><strong>Verwaltung</strong><span class="shortcut-detail">/admin</span></a></li>
-      <li><a class="shortcut-tile" href="/womo/"><strong>Wohnmobil</strong><span class="shortcut-detail">/womo · Tailscale</span></a></li>
-      <li><a class="shortcut-tile" href="/garage/"><strong>Garage</strong><span class="shortcut-detail">/garage · Tailscale</span></a></li>
-      <li><a class="shortcut-tile" href="/hdd/"><strong>NAS – Festplatten</strong><span class="shortcut-detail">/hdd · Tailscale</span></a></li>
-    </ul>
+  <main>
+    <section class="page" id="start" aria-labelledby="root-title">
+      <h1 id="root-title" tabindex="-1">Schnellzugriff</h1>
+      <ul class="main-grid">
+        <li class="blue"><a class="tile" href="#hmz"><span class="icon" aria-hidden="true">🏢</span><strong>HMZ</strong></a></li>
+        <li class="green"><a class="tile" href="#wohnmobil"><span class="icon" aria-hidden="true">🚐</span><strong>Wohnmobil</strong></a></li>
+        <li class="orange"><a class="tile" href="#garage"><span class="icon" aria-hidden="true">☀️</span><strong>Garage</strong></a></li>
+        <li class="violet"><a class="tile" href="#nas"><span class="icon" aria-hidden="true">🗄️</span><strong>NAS &amp; Speicher</strong></a></li>
+      </ul>
+    </section>
+    <section class="page blue" id="hmz" aria-labelledby="hmz-title" hidden>
+      <a class="back" href="#start"><span aria-hidden="true">←</span> Schnellzugriff</a>
+      <h1 id="hmz-title" tabindex="-1">HMZ</h1>
+      <ul class="link-list">
+        <li><a class="link" href="/admin/"><span class="icon" aria-hidden="true">⚙️</span><span class="link-copy"><strong>Verwaltung</strong><small>Administration</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="/mobil/"><span class="icon" aria-hidden="true">📱</span><span class="link-copy"><strong>Mitarbeiteransicht</strong><small>Mobil</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="/tv/"><span class="icon" aria-hidden="true">📺</span><span class="link-copy"><strong>Pausenraum-TV</strong><small>Fernseher</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+      </ul>
+      <p class="notice">Für die Verwaltung Tailscale verbinden.</p>
+    </section>
+    <section class="page green" id="wohnmobil" aria-labelledby="wohnmobil-title" hidden>
+      <a class="back" href="#start"><span aria-hidden="true">←</span> Schnellzugriff</a>
+      <h1 id="wohnmobil-title" tabindex="-1">Wohnmobil</h1>
+      <ul class="link-list">
+        <li><a class="link" href="/womo/"><span class="icon" aria-hidden="true">📊</span><span class="link-copy"><strong>Dashboard</strong><small>WoMo</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="https://camper.tail43b3ad.ts.net:8443/" rel="noreferrer"><span class="icon" aria-hidden="true">🛠️</span><span class="link-copy"><strong>Node-RED Editor</strong><small>Flows bearbeiten</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="http://camper.tail43b3ad.ts.net/gui-v2/" rel="noreferrer"><span class="icon" aria-hidden="true">⚡</span><span class="link-copy"><strong>Venus OS</strong><small>Zugang noch testen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+      </ul>
+      <p class="notice">Für diese privaten Zugänge Tailscale verbinden.</p>
+    </section>
+    <section class="page orange" id="garage" aria-labelledby="garage-title" hidden>
+      <a class="back" href="#start"><span aria-hidden="true">←</span> Schnellzugriff</a>
+      <h1 id="garage-title" tabindex="-1">Garage</h1>
+      <ul class="link-list">
+        <li><a class="link" href="/garage/"><span class="icon" aria-hidden="true">📊</span><span class="link-copy"><strong>Notstromanlage</strong><small>Solar-Dashboard</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="https://notstrom.tail43b3ad.ts.net:8443/" rel="noreferrer"><span class="icon" aria-hidden="true">🛠️</span><span class="link-copy"><strong>Node-RED Editor</strong><small>Flows bearbeiten</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="https://notstrom.tail43b3ad.ts.net:8443/ui/#!/1" rel="noreferrer"><span class="icon" aria-hidden="true">🏡</span><span class="link-copy"><strong>Shelly-Übersicht</strong><small>Smart Home · Zugang testen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="http://notstrom.tail43b3ad.ts.net/gui-v2/" rel="noreferrer"><span class="icon" aria-hidden="true">⚡</span><span class="link-copy"><strong>Venus OS</strong><small>Zugang noch testen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+      </ul>
+      <p class="notice">Für diese privaten Zugänge Tailscale verbinden.</p>
+    </section>
+    <section class="page violet" id="nas" aria-labelledby="nas-title" hidden>
+      <a class="back" href="#start"><span aria-hidden="true">←</span> Schnellzugriff</a>
+      <h1 id="nas-title" tabindex="-1">NAS &amp; Speicher</h1>
+      <ul class="link-list">
+        <li><a class="link" href="/hdd/"><span class="icon" aria-hidden="true">💽</span><span class="link-copy"><strong>Festplattensteuerung</strong><small>Ein- und aushängen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="http://nas-server.tail43b3ad.ts.net/" rel="noreferrer"><span class="icon" aria-hidden="true">⚙️</span><span class="link-copy"><strong>OpenMediaVault</strong><small>NAS-Verwaltung · Zugang testen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+      </ul>
+      <p class="notice">Für diese privaten Zugänge Tailscale verbinden.</p>
+    </section>
   </main>
+  <script>
+    (() => {
+      const pages = [...document.querySelectorAll(".page")];
+      function show(focus) {
+        const requested = location.hash.slice(1);
+        const id = pages.some(page => page.id === requested) ? requested : "start";
+        pages.forEach(page => { page.hidden = page.id !== id; });
+        const active = document.getElementById(id);
+        document.title = id === "start" ? "Schnellzugriff" : active.querySelector("h1").textContent + " – Schnellzugriff";
+        if (focus) { active.querySelector("h1").focus({preventScroll:true}); window.scrollTo(0,0); }
+      }
+      window.addEventListener("hashchange", () => show(true));
+      show(false);
+    })();
+  </script>
 </body>
 </html>
