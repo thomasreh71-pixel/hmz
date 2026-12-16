@@ -6,12 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Schnellzugriff</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("shortcut.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch(e) { document.documentElement.dataset.theme = "light"; }</script>
   <style>
-    :root{color-scheme:light dark;--bg:#f4f6fa;--card:#fff;--text:#192436;--muted:#586579;--line:#dce1e9;--focus:#315da4;--shadow:0 6px 22px #1924360b}
+    :root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--text:#192436;--muted:#586579;--line:#dce1e9;--focus:#315da4;--shadow:0 6px 22px #1924360b}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    main{width:min(36rem,calc(100% - 2rem));margin:0 auto;padding:clamp(1.25rem,5vw,3rem) 0 2.5rem}
-    h1{font-size:clamp(1.7rem,5vw,2.1rem);letter-spacing:-.04em;line-height:1.15;margin:0 0 1.4rem}
+    main{position:relative;width:min(36rem,calc(100% - 2rem));margin:0 auto;padding:clamp(1.25rem,5vw,3rem) 0 2.5rem}
+    h1{font-size:clamp(1.7rem,5vw,2.1rem);letter-spacing:-.04em;line-height:1.15;margin:0 0 1.4rem;padding-right:3.4rem}
     .main-grid,.link-list{display:grid;list-style:none;padding:0;margin:0;gap:.8rem}
     .main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .tile,.link,.back{color:inherit;text-decoration:none}
@@ -33,12 +34,16 @@
     .back span{font-size:1.4rem}
     .page[hidden]{display:none}
     .notice{font-size:.85rem;color:var(--muted);margin:1rem 0 0}
-    @media(prefers-color-scheme:dark){:root{--bg:#111820;--card:#1c2733;--text:#edf3fa;--muted:#a9b7c8;--line:#344251;--focus:#8fb7ff;--shadow:none}.blue{--icon-bg:#253c60}.green{--icon-bg:#234b3b}.orange{--icon-bg:#59401f}.violet{--icon-bg:#3e3359}}
+    html[data-theme="dark"]{color-scheme:dark;--bg:#111820;--card:#1c2733;--text:#edf3fa;--muted:#a9b7c8;--line:#344251;--focus:#8fb7ff;--shadow:none}
+    html[data-theme="dark"] .blue{--icon-bg:#253c60}html[data-theme="dark"] .green{--icon-bg:#234b3b}html[data-theme="dark"] .orange{--icon-bg:#59401f}html[data-theme="dark"] .violet{--icon-bg:#3e3359}
+    .theme-toggle{position:absolute;top:clamp(1.25rem,5vw,3rem);right:0;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);font:1.42rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:var(--shadow)}
+    .theme-toggle:hover,.theme-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
   <main>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Nachtmodus einschalten" title="Nachtmodus">☾</button>
     <section class="page" id="start" aria-labelledby="root-title">
       <h1 id="root-title" tabindex="-1">Schnellzugriff</h1>
       <ul class="main-grid">
@@ -92,6 +97,21 @@
   <script>
     (() => {
       const pages = [...document.querySelectorAll(".page")];
+      const root = document.documentElement;
+      const themeButton = document.getElementById("theme-toggle");
+      function paintTheme() {
+        const dark = root.dataset.theme === "dark";
+        themeButton.textContent = dark ? "☀" : "☾";
+        themeButton.title = dark ? "Tagmodus" : "Nachtmodus";
+        themeButton.setAttribute("aria-label", dark ? "Tagmodus einschalten" : "Nachtmodus einschalten");
+        themeButton.setAttribute("aria-pressed", String(dark));
+      }
+      themeButton.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("shortcut.theme", root.dataset.theme); } catch(e) {}
+        paintTheme();
+      });
+      paintTheme();
       function show(focus) {
         const requested = location.hash.slice(1);
         const id = pages.some(page => page.id === requested) ? requested : "start";
