@@ -101,9 +101,9 @@
       <a class="back" href="#start"><span aria-hidden="true">←</span> Schnellzugriff</a>
       <h1 id="streaming-title" tabindex="-1">Streaming / IRL</h1>
       <ul class="link-list">
-        <li><a class="link" href="#streaming" data-private-target="irl" rel="noreferrer"><span class="icon" aria-hidden="true">🎬</span><span class="link-copy"><strong>IRL4U-Box</strong><small>Streaming-Steuerung</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-        <li><a class="link" href="#streaming" data-private-target="bela" rel="noreferrer"><span class="icon" aria-hidden="true">📡</span><span class="link-copy"><strong>BELABOX</strong><small>Rucksack und Mobilfunkverbindungen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-        <li><a class="link" href="https://studio.youtube.com/" rel="noreferrer"><span class="icon" aria-hidden="true">▶️</span><span class="link-copy"><strong>YouTube Studio</strong><small>Livestream verwalten</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="#streaming" data-private-target="irl" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">🎬</span><span class="link-copy"><strong>IRL4U-Box</strong><small>Streaming-Steuerung</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="#streaming" data-private-target="bela" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">📡</span><span class="link-copy"><strong>BELABOX</strong><small>Rucksack und Mobilfunkverbindungen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">▶️</span><span class="link-copy"><strong>YouTube Studio</strong><small>Livestream verwalten</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
         <li><a class="link" href="#streaming" data-private-target="obs" rel="noreferrer"><span class="icon" aria-hidden="true">🖥️</span><span class="link-copy"><strong>OBS – Predator</strong><small>Fernsteuerung über RustDesk</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
       </ul>
       <p class="notice">Für die privaten Zugänge Tailscale verbinden. Beim ersten Aufruf die jeweilige Adresse eingeben; sie bleibt nur in diesem Browser gespeichert. Für OBS muss RustDesk installiert sein. YouTube Studio benötigt dein Google-Konto.</p>
@@ -145,13 +145,26 @@
         try { localStorage.setItem("shortcut.streaming."+key,address); } catch(e) {}
         return address;
       }
-      document.querySelectorAll("[data-private-target]").forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
+      const privateLinks = [...document.querySelectorAll("[data-private-target]")];
+      function setPrivateLink(link, address) {
         const key = link.dataset.privateTarget;
-        const address = privateAddress(key);
-        if (address) location.href = key === "obs" ? "rustdesk://connection/new/"+address : address;
+        link.setAttribute("href", address ? (key === "obs" ? "rustdesk://connection/new/"+address : address) : "#streaming");
+      }
+      function refreshPrivateLinks() {
+        privateLinks.forEach(link => {
+          let saved = "";
+          try { saved = localStorage.getItem("shortcut.streaming."+link.dataset.privateTarget) || ""; } catch(e) {}
+          setPrivateLink(link,saved);
+        });
+      }
+      refreshPrivateLinks();
+      privateLinks.forEach(link => link.addEventListener("click", event => {
+        if (link.getAttribute("href") !== "#streaming") return;
+        const address = privateAddress(link.dataset.privateTarget);
+        if (!address) { event.preventDefault(); return; }
+        setPrivateLink(link,address);
       }));
-      document.getElementById("private-reset").addEventListener("click", () => { Object.keys(privateLabels).forEach(key => privateAddress(key,true)); });
+      document.getElementById("private-reset").addEventListener("click", () => { Object.keys(privateLabels).forEach(key => privateAddress(key,true)); refreshPrivateLinks(); });
       function show(focus) {
         const requested = location.hash.slice(1);
         const id = pages.some(page => page.id === requested) ? requested : "start";
