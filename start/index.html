@@ -20,6 +20,9 @@
     .tile{min-height:8.75rem;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.75rem;padding:clamp(.85rem,3vw,1.3rem)}
     .icon{display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:.85rem;font-size:1.5rem;background:var(--icon-bg,#e5ebf7)}
     .blue{--icon-bg:#e1ebff;--accent:#4476c3}.green{--icon-bg:#dcf4e7;--accent:#388768}.orange{--icon-bg:#fff0d4;--accent:#c88129}.violet{--icon-bg:#eae4ff;--accent:#7b62b9}
+    .red{--icon-bg:#ffe4e8;--accent:#bc5268}
+    html[data-theme="dark"] .red{--icon-bg:#542e3b}
+    .private-reset{margin-top:.75rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
     .tile strong{font-size:clamp(1rem,3vw,1.2rem);line-height:1.3;overflow-wrap:anywhere}
     .link{min-height:4.7rem;display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem}
     .link-copy{min-width:0;flex:1}
@@ -51,6 +54,7 @@
         <li class="green"><a class="tile" href="#wohnmobil"><span class="icon" aria-hidden="true">🚐</span><strong>Wohnmobil</strong></a></li>
         <li class="orange"><a class="tile" href="#garage"><span class="icon" aria-hidden="true">☀️</span><strong>Garage</strong></a></li>
         <li class="violet"><a class="tile" href="#nas"><span class="icon" aria-hidden="true">🗄️</span><strong>NAS &amp; Speicher</strong></a></li>
+        <li class="red"><a class="tile" href="#streaming"><span class="icon" aria-hidden="true">🎥</span><strong>Streaming / IRL</strong></a></li>
       </ul>
     </section>
     <section class="page blue" id="hmz" aria-labelledby="hmz-title" hidden>
@@ -93,6 +97,18 @@
       </ul>
       <p class="notice">Für diese privaten Zugänge Tailscale verbinden.</p>
     </section>
+    <section class="page red" id="streaming" aria-labelledby="streaming-title" hidden>
+      <a class="back" href="#start"><span aria-hidden="true">←</span> Schnellzugriff</a>
+      <h1 id="streaming-title" tabindex="-1">Streaming / IRL</h1>
+      <ul class="link-list">
+        <li><a class="link" href="#streaming" data-private-target="irl" rel="noreferrer"><span class="icon" aria-hidden="true">🎬</span><span class="link-copy"><strong>IRL4U-Box</strong><small>Streaming-Steuerung</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="#streaming" data-private-target="bela" rel="noreferrer"><span class="icon" aria-hidden="true">📡</span><span class="link-copy"><strong>BELABOX</strong><small>Rucksack und Mobilfunkverbindungen</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="https://studio.youtube.com/" rel="noreferrer"><span class="icon" aria-hidden="true">▶️</span><span class="link-copy"><strong>YouTube Studio</strong><small>Livestream verwalten</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+        <li><a class="link" href="#streaming" data-private-target="obs" rel="noreferrer"><span class="icon" aria-hidden="true">🖥️</span><span class="link-copy"><strong>OBS – Predator</strong><small>Fernsteuerung über RustDesk</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+      </ul>
+      <p class="notice">Für die privaten Zugänge Tailscale verbinden. Beim ersten Aufruf die jeweilige Adresse eingeben; sie bleibt nur in diesem Browser gespeichert. Für OBS muss RustDesk installiert sein. YouTube Studio benötigt dein Google-Konto.</p>
+      <button type="button" class="private-reset" id="private-reset">Private Zugänge ändern</button>
+    </section>
   </main>
   <script>
     (() => {
@@ -112,6 +128,30 @@
         paintTheme();
       });
       paintTheme();
+      const privateLabels = {irl:"IRL4U-Box (vollständige http:// oder https:// Adresse)",bela:"BELABOX (vollständige http:// oder https:// Adresse)",obs:"Predator in RustDesk (Tailscale-IP:Port)"};
+      function privateAddress(key, edit = false) {
+        let saved = "";
+        try { saved = localStorage.getItem("shortcut.streaming."+key) || ""; } catch(e) {}
+        if (saved && !edit) return saved;
+        const value = prompt("Private Adresse eingeben: "+privateLabels[key], saved);
+        if (value === null) return "";
+        const address = value.trim();
+        if (!address) { try { localStorage.removeItem("shortcut.streaming."+key); } catch(e) {} return ""; }
+        if (key === "obs") {
+          if (!/^[a-zA-Z0-9.-]+(?::[0-9]{1,5})?$/.test(address)) { alert("Bitte eine gültige IP oder einen Hostnamen mit optionalem Port eingeben."); return ""; }
+        } else {
+          try { const u = new URL(address); if (!["http:","https:"].includes(u.protocol) || u.username || u.password) throw Error(); } catch(e) { alert("Bitte eine vollständige HTTP- oder HTTPS-Adresse ohne Zugangsdaten eingeben."); return ""; }
+        }
+        try { localStorage.setItem("shortcut.streaming."+key,address); } catch(e) {}
+        return address;
+      }
+      document.querySelectorAll("[data-private-target]").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault();
+        const key = link.dataset.privateTarget;
+        const address = privateAddress(key);
+        if (address) location.href = key === "obs" ? "rustdesk://connection/new/"+address : address;
+      }));
+      document.getElementById("private-reset").addEventListener("click", () => { Object.keys(privateLabels).forEach(key => privateAddress(key,true)); });
       function show(focus) {
         const requested = location.hash.slice(1);
         const id = pages.some(page => page.id === requested) ? requested : "start";
